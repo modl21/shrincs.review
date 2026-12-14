@@ -1,0 +1,27 @@
+[PASS] PAIRS topology verified:
+       P_3 receives eval_inner frames ONLY from P_1 (Pair 2).
+       P_1 receives eval_inner frames ONLY from P_0, P_2 (never P_3).
+       P_0 and P_2 send 0 eval_inner bytes to P_3.
+
+=== Scenario A: Single sign_sl call (P_3 stalls TCP reads from P_1, sends dummy Pair-1 frames to P_2) ===
+  [cached  ] P_1 -> P_3 eval_inner BEFORE verify(): 9,061,007,360 B (8.4387 GiB, 9061.0 MB)
+  [uncached] P_1 -> P_3 eval_inner BEFORE verify(): 9,068,086,272 B (8.4453 GiB, 9068.1 MB)
+
+=== Scenario A2: Single balanced keygen (dkg_party) BEFORE verify() ===
+  [depth=11] lanes=   83,456, words= 1,304, P_1 -> P_3 eval_inner: 9,230,901,248 B (8.60 GiB)
+  [depth=14] lanes=  542,208, words= 8,472, P_1 -> P_3 eval_inner: 59,972,542,464 B (55.85 GiB)
+  [depth=16] lanes=2,115,072, words=33,048, P_1 -> P_3 eval_inner: 233,943,883,776 B (217.88 GiB)
+
+=== Scenario B: Repeated Op::SignStateless (P_3 stalls TCP reads from P_0 and P_2, reads P_1 normally) ===
+  Per sign_sl: fors_leaf=1,310,720 B (1.25 MiB), tips_shares=1,146,880 B (1.09 MiB), opened=3,072 B (3 KiB)
+  Total leaked per sign_sl into unbounded outbound mpsc queues: P_0=2,461,704 B (2.3477 MiB), P_2=2,461,736 B (2.3477 MiB)
+  Calls to exhaust 16 GiB RAM on P_0/P_2 (at 2.35 MiB/call): 6,979
+  (Zero aborts, zero timeouts; Agreement advances normally on every slot.)
+
+=== Live Loopback TCP Simulation ===
+[PASS] Loopback stalled-TCP outbound pipeline simulation:
+       Enqueued 64 x 256 KiB (16 MiB) in 0.16 ms (non-blocking Party::send).
+       Writer blocked in TCP write_all: True; bytes accepted by kernel: 524,304 B.
+       Frames stuck in unbounded outbound mpsc queues: 61 (15.25 MiB).
+
+ALL CHECKS PASSED.
